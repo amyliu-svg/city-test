@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>测一测｜你适合生活在哪个国家哪个城市</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#3b3350;background:linear-gradient(160deg,#ffe9f2 0%,#f3e8ff 45%,#fff6e0 100%);min-height:100vh;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:16px}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:320px;height:320px;background:#ffb6d5;top:-120px;left:-100px}
+.b2{width:280px;height:280px;background:#c4b5fd;bottom:-110px;right:-90px}
+.b3{width:220px;height:220px;background:#ffe08a;top:38%;right:-130px;opacity:.4}
+.stage{position:relative;z-index:2;width:100%;max-width:520px}
+.screen{display:none;animation:fadeUp .42s cubic-bezier(.22,1,.36,1)}
+.screen.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.home{text-align:center;padding:18px 4px 8px}
+.home-emojis{font-size:34px;letter-spacing:6px;margin-bottom:14px}
+.home-emojis span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+.home-emojis span:nth-child(2){animation-delay:.25s}
+.home-emojis span:nth-child(3){animation-delay:.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.pill-top{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border:1.5px dashed #c9a8ff;border-radius:999px;color:#8b5cf6;font-size:13px;font-weight:600;background:rgba(255,255,255,.65);margin-bottom:20px}
+.home h1{font-size:30px;line-height:1.34;font-weight:800;letter-spacing:-.5px;margin-bottom:16px}
+.grad-pink{background:linear-gradient(92deg,#ff6fa5,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-blue{background:linear-gradient(92deg,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home p.lead{font-size:15px;line-height:1.85;color:#6b6480;max-width:400px;margin:0 auto 26px}
+.hl-pink{color:#ff5c94;font-weight:700}.hl-purple{color:#8b5cf6;font-weight:700}
+.btn-main{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;padding:17px 28px;border:none;border-radius:999px;cursor:pointer;font-size:17px;font-weight:800;color:#fff;letter-spacing:.5px;font-family:inherit;background:linear-gradient(96deg,#a855f7 0%,#ec4899 58%,#fb923c 100%);box-shadow:0 12px 30px -8px rgba(168,85,247,.62),0 4px 12px -4px rgba(236,72,153,.4);transition:transform .18s cubic-bezier(.34,1.56,.64,1);overflow:hidden}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 66%);transform:translateX(-120%);transition:transform .6s}
+.btn-main:hover::after{transform:translateX(120%)}
+.btn-main:active{transform:scale(.955)}
+.home-meta{margin-top:18px;font-size:12.5px;color:#9a93ad;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.home-meta i{font-style:normal;opacity:.85}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13.5px;font-weight:700}
+.topbar .idx{color:#8b5cf6;letter-spacing:.5px}
+.topbar .idx b{font-size:19px;color:#6d28d9}
+.topbar .hint{display:flex;align-items:center;gap:5px;color:#b09cc9;font-weight:600;font-size:12.5px}
+.progress-wrap{height:9px;border-radius:99px;background:rgba(167,139,250,.16);overflow:hidden;margin-bottom:20px}
+.progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c084fc,#f472b6,#fbbf24);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.q-card{background:#fff;border-radius:26px;padding:24px 20px 20px;box-shadow:0 18px 44px -18px rgba(109,40,217,.28),0 2px 8px rgba(180,140,240,.1);animation:flip .3s ease}
+@keyframes flip{from{opacity:.3;transform:translateX(24px) scale(.98)}to{opacity:1;transform:none}}
+.q-num{display:inline-block;padding:4px 12px;border-radius:99px;background:linear-gradient(96deg,#ede9fe,#fce7f3);color:#8b5cf6;font-size:11.5px;font-weight:800;letter-spacing:1px;margin-bottom:12px}
+.q-title{font-size:18.5px;font-weight:800;line-height:1.52;margin-bottom:20px;letter-spacing:-.2px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:17px;cursor:pointer;border:1.8px solid #efeaf7;background:#fdfcff;font-size:15px;line-height:1.45;font-weight:600;color:#4a4360;transition:all .2s cubic-bezier(.34,1.4,.64,1);text-align:left;font-family:inherit;position:relative}
+.opt:hover{border-color:#ddd0f5;background:#faf7ff;transform:translateX(3px)}
+.opt:active{transform:scale(.975)}
+.opt .k{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13.5px;font-weight:800;color:#fff;transition:transform .2s}
+.opt[data-k="0"] .k{background:linear-gradient(135deg,#fda4af,#fb7185)}
+.opt[data-k="1"] .k{background:linear-gradient(135deg,#c4b5fd,#a78bfa)}
+.opt[data-k="2"] .k{background:linear-gradient(135deg,#93c5fd,#60a5fa)}
+.opt[data-k="3"] .k{background:linear-gradient(135deg,#86efac,#4ade80)}
+.opt.sel{border-color:#a78bfa;background:linear-gradient(96deg,#f7f3ff,#fdf2f8);box-shadow:0 6px 18px -8px rgba(139,92,246,.45);transform:translateX(3px)}
+.opt.sel .k{transform:scale(1.12) rotate(-6deg)}
+.opt.auto{border-color:#ec4899;background:linear-gradient(96deg,#fdf2f8,#f7f3ff);box-shadow:0 0 0 3px rgba(236,72,153,.18)}
+.opt.auto .k{transform:scale(1.18) rotate(-8deg)}
+.opt.sel::after{content:"✓";position:absolute;right:14px;font-size:15px;font-weight:900;color:#8b5cf6;animation:pop .3s cubic-bezier(.34,1.7,.64,1)}
+@keyframes pop{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1);opacity:1}}
+.nav-row{display:flex;gap:11px;margin-top:22px}
+.btn-ghost{flex:0 0 auto;padding:14px 20px;border-radius:999px;border:1.8px solid #ddd0f5;background:rgba(255,255,255,.7);color:#8b5cf6;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .18s}
+.btn-ghost:active{transform:scale(.95);background:#f5efff}
+.btn-next{flex:1;padding:14px 20px;border-radius:999px;border:none;background:linear-gradient(96deg,#a855f7,#ec4899);color:#fff;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px -10px rgba(168,85,247,.7);transition:all .18s}
+.btn-next:active{transform:scale(.965)}
+.btn-next:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.btn-next.finish{background:linear-gradient(96deg,#f59e0b,#ec4899,#a855f7);animation:pulseBtn 1.4s infinite}
+@keyframes pulseBtn{0%,100%{box-shadow:0 10px 24px -10px rgba(168,85,247,.7)}50%{box-shadow:0 10px 30px -4px rgba(236,72,153,.9)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(61,51,84,.94);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:99;backdrop-filter:blur(8px);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.res-hero{background:linear-gradient(150deg,#a855f7,#ec4899 70%,#fb923c);border-radius:28px;padding:26px 22px 22px;color:#fff;text-align:center;position:relative;overflow:hidden;box-shadow:0 22px 50px -20px rgba(168,85,247,.68)}
+.res-hero::before{content:"";position:absolute;width:200px;height:200px;background:rgba(255,255,255,.16);border-radius:50%;top:-90px;right:-70px}
+.res-hero::after{content:"";position:absolute;width:150px;height:150px;background:rgba(255,255,255,.1);border-radius:50%;bottom:-80px;left:-50px}
+.res-hero .flag{font-size:40px;margin-bottom:6px;display:block;position:relative;animation:bob 3s ease-in-out infinite}
+.res-hero .sub{font-size:12.5px;letter-spacing:3px;opacity:.88;font-weight:700;margin-bottom:8px;position:relative}
+.res-hero h2{font-size:27px;font-weight:900;letter-spacing:-.5px;line-height:1.24;position:relative;margin-bottom:4px}
+.res-hero .en{font-size:13px;opacity:.82;letter-spacing:1.5px;font-weight:600;position:relative}
+.tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px;position:relative}
+.tag{padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.4);font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
+.match-card{background:#fff;border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 12px 32px -16px rgba(109,40,217,.24)}
+.match-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:8px}
+.match-head .lb{font-size:13.5px;font-weight:800;color:#6b6480}
+.match-head .val{font-size:26px;font-weight:900;background:linear-gradient(96deg,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.match-head .val small{font-size:13px;font-weight:800}
+.mbar{height:11px;border-radius:99px;background:#f2edfa;overflow:hidden}
+.mbar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c084fc,#f472b6,#fbbf24);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.sec{background:#fff;border-radius:22px;padding:18px;margin-top:12px;box-shadow:0 12px 32px -16px rgba(109,40,217,.2);animation:fadeUp .5s both}
+.sec p{font-size:14px;line-height:1.82;color:#5d5674}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:900;margin-bottom:10px;color:#4a4360}
+.sec-h .dot{width:7px;height:21px;border-radius:99px;background:linear-gradient(180deg,#c084fc,#f472b6)}
+.slogan-box{margin-top:12px;background:linear-gradient(96deg,#fdf2f8,#f5f3ff);border:1.5px dashed #d8b4fe;border-radius:20px;padding:16px 18px;text-align:center}
+.slogan-box .q{font-size:11px;letter-spacing:2px;color:#a78bfa;font-weight:800;margin-bottom:6px}
+.slogan-box .txt{font-size:15px;font-weight:800;line-height:1.6;color:#7c3aed}
+.res-actions{display:flex;gap:10px;margin-top:16px}
+.btn-share{flex:1;padding:15px;border-radius:999px;border:none;background:linear-gradient(96deg,#a855f7,#ec4899);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px -10px rgba(168,85,247,.7);transition:all .18s}
+.btn-share:active{transform:scale(.96)}
+.btn-retry{flex:1;padding:15px 22px;border-radius:999px;border:1.8px solid #ddd0f5;background:#fff;color:#8b5cf6;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .18s}
+.btn-retry:active{transform:scale(.95)}
+.res-foot{text-align:center;font-size:11.5px;color:#a89fbd;margin-top:16px;line-height:1.7}
+.confetti{position:fixed;width:9px;height:9px;top:-14px;z-index:98;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.1}}
+.err{background:#fff0f3;border:1.5px solid #fecdd3;color:#be123c;border-radius:16px;padding:14px;font-size:13px;margin-top:12px;line-height:1.6}
+@media(max-width:380px){.home h1{font-size:26px}.q-title{font-size:17px}.res-hero h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="stage">
+<section class="screen on" id="scr-home"><div class="home">
+<div class="home-emojis"><span>🗺️</span><span>✨</span><span>🧳</span></div>
+<div class="pill-top">🔒 全网嘴最严的城市匹配测试</div>
+<h1>测一测｜你适合生活在<br><span class="grad-pink">哪个国家</span><span class="grad-blue">哪个城市</span>？</h1>
+<p class="lead">24 道离谱又真实的生活选择题，<br>从<span class="hl-pink">起床气</span>到<span class="hl-purple">躺平姿势</span>，<br>算出你灵魂的<span class="hl-pink">归属坐标</span>。</p>
+<button class="btn-main" id="btn-start">开始测试 🚀</button>
+<div class="home-meta"><i>⏱ 约 2 分钟</i><i>🌍 47 座城市</i><i>🎁 免费出结果</i></div>
+</div></section>
+<section class="screen" id="scr-quiz">
+<div class="topbar"><div class="idx"><b id="q-cur">1</b> / <span id="q-total">24</span></div><div class="hint">🔍 灵魂定位中…</div></div>
+<div class="progress-wrap"><div class="progress-bar" id="prog"></div></div>
+<div class="q-card" id="q-card"></div>
+<div class="nav-row"><button class="btn-ghost" id="btn-prev" style="display:none">← 上一题</button><button class="btn-next" id="btn-next">下一题</button></div>
+</section>
+<section class="screen" id="scr-result"><div id="result-body"></div></section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DATA={"cities":{"london":["伦敦","London","🇬🇧",["雾都文艺咖","i人外壳e人内核","隐藏技能：优雅吐槽"],"你享受人群，也需要独处；你爱旧东西，也不排斥新潮流。伦敦用阴天和博物馆把你稳稳接住。","你既想要都市的热闹，又舍不得自己的小世界——伦敦刚好把两者隔着一层薄雾放在一起。","伦敦地铁有「禁止交谈」的潜规则，站台上却常有街头艺人唱到你不想上车。","在伦敦的雨里，我学会了优雅地不合群。"],"newyork":["纽约","New York","🇺🇸",["永动机体质","野心家","隐藏技能：三分钟吃完一顿饭"],"你骨子里有股不服输的劲儿。它吵、它贵、它从不体谅你，但它会给每个拼命的人一个机会。","你需要一座配得上你节奏的城市，而纽约从不问你累不累，只问下一个。","纽约有全世界最短的地铁站间距，也有最长的「再等一分钟」耐心。","纽约不相信眼泪，但它记得每个早起的人。"],"paris":["巴黎","Paris","🇫🇷",["浪漫主义者","审美洁癖","隐藏技能：把平凡过成电影"],"你对美有近乎固执的要求，巴黎会纵容你。面包店、旧书摊和塞纳河，都在教人把日子过成盛宴。","你需要的不是效率，是被认真对待的日常——巴黎把每件小事都当成艺术。","巴黎人会把「我不知道」说得像一句诗，这是他们的生存智慧。","在巴黎，连发呆都要有美感。"],"tokyo":["东京","Tokyo","🇯🇵",["秩序控","细节狂魔","隐藏技能：在拥挤中保持体面"],"你喜欢一切井井有条，东京会给你极致的安全感。便利店、准点电车、安静的居酒屋，构成理想中的都市秩序。","你在意细节也尊重规则——东京把「恰到好处」刻进了骨子里。","东京有些拉面店只有九个座位，却让人心甘情愿等一小时。","在东京，连沉默都很有分寸。"],"singapore":["新加坡","Singapore","🇸🇬",["高效选手","热带实用主义","隐藏技能：一年四季不换季"],"你要干净、安全、有效率，新加坡全都给你。它把热带岛屿打理得像精密仪器，还留住了惊人的美食密度。","你不喜欢意外，也不想牺牲生活质量——新加坡证明两者可以兼得。","新加坡有全世界最严格的口香糖规定，也有最热闹的夜市。","在新加坡，秩序和辣椒螃蟹一样上头。"],"dubai":["迪拜","Dubai","🇦🇪",["未来感玩家","目标导向","隐藏技能：把不可能变成预算"],"你相信人能改造环境，迪拜是你的同路人。沙漠里长出摩天楼，这里的一切都在说：敢想就敢建。","你不满足于现状，也不怕热——迪拜专治「这不可能」。","迪拜的室内滑雪场常年零下，外面却是四十度高温。","在迪拜，梦想是要有施工图的。"],"seoul":["首尔","Seoul","🇰🇷",["精致生活家","夜猫子","隐藏技能：三小时换三种风格"],"你爱美、爱新鲜、也爱熬夜，首尔全中。咖啡馆、买手店、深夜食堂，永远有下一个让你心动的地方。","你追求变化和表达，首尔刚好是一座不停在更新的城市。","首尔的咖啡馆密度全球领先，有人专门为拍照跑遍全城。","在首尔，熬夜也是一种浪漫。"],"amsterdam":["阿姆斯特丹","Amsterdam","🇳🇱",["自由灵魂","自行车信徒","隐藏技能：把叛逆过得有礼貌"],"你讨厌被规训。运河、单车、宽容的空气，这座城市允许你做自己，只要你也不打扰别人。","你需要自由，但也讲究分寸——阿姆斯特丹把这两件事平衡得很好。","阿姆斯特丹的自行车比居民还多，运河里每年捞出上千辆。","在阿姆斯特丹，自由是有边界的温柔。"],"berlin":["柏林","Berlin","🇩🇪",["反叛青年","夜生活王者","隐藏技能：穷得很体面"],"你对主流有点不屑，柏林会为你鼓掌。涂鸦、地下俱乐部和廉价房租，养活了无数奇怪又可爱的灵魂。","你不喜欢被定义，柏林本身就是一座拒绝被定义的城市。","柏林一些俱乐部禁止拍照，进门还要盖住手机摄像头。","在柏林，奇怪是一种通行证。"],"lisbon":["里斯本","Lisbon","🇵🇹",["日光收藏家","慢性子","隐藏技能：把时间过成零钱"],"你不急着抵达，里斯本也不催你。电车叮当、瓷砖斑驳、海风咸湿，这里把「差不多就行」活成了哲学。","你需要的不是更多，而是更好——里斯本教人如何在有限里感到富足。","里斯本的电车轨道有一百多年历史，司机还会跟乘客聊天。","在里斯本，慢不是缺点，是天赋。"],"vienna":["维也纳","Vienna","🇦🇹",["古典爱好者","咖啡续命","隐藏技能：把忧郁听成音乐"],"你心里住着一个老派灵魂。歌剧院、咖啡馆、冬日市集，这座城市把体面和浪漫缝在一起。","你重视精神生活，也不介意仪式感——维也纳从不觉得这些多余。","维也纳的咖啡馆被列入非遗，一杯咖啡可以坐一整天。","在维也纳，忧郁也可以很优雅。"],"prague":["布拉格","Prague","🇨🇿",["童话居民","迷宫爱好者","隐藏技能：在拐角遇见惊喜"],"你相信世界上还有没讲完的故事。红屋顶、石桥、老钟楼，每条巷子都在等你迷路。","你偏爱有厚度的地方，布拉格的时间层层叠叠，正好装得下你的好奇。","布拉格有座被誉为世界最美之一的图书馆，藏书超过两万册。","在布拉格，迷路是唯一的正确路线。"],"kyoto":["京都","Kyoto","🇯🇵",["禅意生活","季节感知者","隐藏技能：从一片叶子看出四季"],"你懂得欣赏细微之处。苔藓、枯山水、一碗抹茶，京都把克制做成一种美。","你不追求热闹，更在意质感——京都恰好把留白当主角。","京都有寺院每天清晨只为让人安静地看一会儿庭院。","在京都，安静是一种奢侈的响。"],"copenhagen":["哥本哈根","Copenhagen","🇩🇰",["极简主义者","幸福学研究员","隐藏技能：把冷清过成高级"],"你不需要太多东西就能满足。设计、烛光、单车，哥本哈根证明了简单也能很丰盛。","你重视舒适和平衡，这座城市把「刚刚好」当成最高标准。","哥本哈根人点蜡烛的频率全球领先，人均一年烧掉好几公斤。","在哥本哈根，简单是最贵的讲究。"],"helsinki":["赫尔辛基","Helsinki","🇫🇮",["社交极简派","桑拿信徒","隐藏技能：沉默但不尴尬"],"你不擅长寒暄，也不需要。桑拿、森林、设计商店，赫尔辛基给了内向者一个体面的天堂。","你珍惜独处，也尊重别人的边界——这座城市懂什么叫舒服的距离。","芬兰人排队自觉间隔一米，这不是冷漠，是礼貌。","在赫尔辛基，沉默是最高级的陪伴。"],"reykjavik":["雷克雅未克","Reykjavík","🇮🇸",["极光猎人","孤独美学","隐藏技能：在暴风雪里散步"],"你天生适合辽阔和安静。火山、冰川、极光，这座城市把地球的脾气都摆在你面前。","你受得了寂寞，也扛得住极端——雷克雅未克奖励不怕冷的人。","雷克雅未克冬天日照只有四小时，夏天却几乎不天黑。","在雷克雅未克，孤独是免费的风景。"],"tromso":["特罗姆瑟","Tromsø","🇳🇴",["极夜居民","追光者","隐藏技能：在黑暗里找到方向"],"你比大多数人更能忍受漫长和寒冷。极夜、雪原、鲸鱼，这座城市把冬天过成了节日。","你不怕黑也不怕慢——特罗姆瑟属于能在寂静里自洽的人。","特罗姆瑟在北极圈内，冬天有极夜，夏天有极昼。","在特罗姆瑟，黑夜也会发光。"],"bergen":["卑尔根","Bergen","🇳🇴",["雨中人","峡湾爱好者","隐藏技能：把潮湿过成诗意"],"你不介意阴天，甚至有点喜欢。彩色木屋、峡湾、鱼市，卑尔根把雨下成了风景。","你能接受不完美天气，也懂得欣赏粗粝的美——这座城和你一样不爱装。","卑尔根一年有两百多天下雨，当地人照样在雨中喝咖啡。","在卑尔根，雨是城市的背景音乐。"],"faroe":["法罗群岛","Faroe Islands","🇫🇴",["世界尽头居民","羊多过人","隐藏技能：和风对话"],"你想要的是彻底安静。悬崖、草顶屋、瀑布入海，这里连信号都显得多余。","你对人群需求很低，对自然的胃口很大——法罗群岛刚好够你呼吸。","法罗群岛的羊比居民还多，有些屋顶上直接长草。","在法罗群岛，安静是满格的。"],"hobart":["霍巴特","Hobart","🇦🇺",["世界尽头文青","慢生活信徒","隐藏技能：把无聊过成享受"],"你不怕偏远，反而觉得清净是奖赏。山、海、老仓库改成的市集，霍巴特把日子过得很轻。","你不需要热闹来证明自己——霍巴特奖励愿意慢下来的人。","霍巴特是南极科考船出发的主要港口之一，街上常能碰到刚回来的队员。","在霍巴特，世界尽头也很温柔。"],"melbourne":["墨尔本","Melbourne","🇦🇺",["咖啡原教旨","巷子探索者","隐藏技能：一天换四季"],"你讲究生活质感，也享受一点混乱。小巷涂鸦、咖啡、球场，墨尔本把文艺和烟火搅在一起。","你既要品味又要自在——墨尔本从不逼你二选一。","墨尔本的巷道咖啡馆多到地图画不下，本地人有自己的秘密入口。","在墨尔本，好咖啡是基本人权。"],"queenstown":["皇后镇","Queenstown","🇳🇿",["肾上腺素爱好者","户外狂人","隐藏技能：把恐惧当燃料"],"你闲不住，越刺激越清醒。蹦极、滑雪、喷射快艇，皇后镇把你的冒险欲喂得饱饱的。","你需要一座能陪你折腾的城市——皇后镇从不劝你小心点。","皇后镇是商业蹦极的发源地之一，第一跳发生在几十年前的一座桥上。","在皇后镇，心跳是最好的打卡照。"],"banff":["班夫","Banff","🇨🇦",["雪山居民","湖泊收藏家","隐藏技能：零下二十度也微笑"],"你把自然当成必需品。冰川湖、松林、麋鹿，班夫的美有点不讲道理。","你宁可冷一点，也要住得离山近一点——班夫就是为这种人存在的。","班夫湖水那种蓝，来自冰川磨碎的岩粉悬浮在水中。","在班夫，风景是会让人失语的。"],"interlaken":["因特拉肯","Interlaken","🇨🇭",["山谷居民","缆车常客","隐藏技能：把假期过成纪录片"],"你向往被山包围的安全感。两湖之间、雪峰之下，因特拉肯把度假二字做到了极致。","你需要壮阔，也需要秩序——瑞士的山谷刚好两样都给你。","因特拉肯名字的意思就是两湖之间，夹在图恩湖和布里恩茨湖中间。","在因特拉肯，抬头就是明信片。"],"zurich":["苏黎世","Zurich","🇨🇭",["秩序信仰者","低调实力派","隐藏技能：把严谨过成松弛"],"你相信规则带来自由。干净的湖、准时的车、克制的审美，苏黎世把效率做得很体面。","你讨厌混乱，也不喜欢浮夸——苏黎世刚好是安静地优秀。","苏黎世的电车准点到让人怀疑人生，湖里夏天还能直接游泳。","在苏黎世，靠谱是一种性感。"],"madrid":["马德里","Madrid","🇪🇸",["夜生活信徒","话痨体质","隐藏技能：把晚饭吃成午夜场"],"你热情、直接、不怕吵。tapas、广场、深夜的街，马德里把活在当下写在脸上。","你需要人味儿和热闹——马德里从不让你一个人吃饭。","马德里的晚餐通常九点后才开始，凌晨的街头依然热闹。","在马德里，今晚永远不会结束。"],"buenosaires":["布宜诺斯艾利斯","Buenos Aires","🇦🇷",["探戈灵魂","夜猫子","隐藏技能：把情绪跳成舞"],"你情感浓烈，也懂得忧伤。探戈、牛排、老咖啡馆，这座城市把浪漫和颓废调成一杯酒。","你不掩饰情绪，也不怕深夜——布宜诺斯艾利斯陪你到天亮。","布宜诺斯艾利斯书店密度极高，有剧院改建成的书店成了地标。","在布宜诺斯艾利斯，连告别都要跳一支舞。"],"rio":["里约热内卢","Rio de Janeiro","🇧🇷",["阳光动物","派对生物","隐藏技能：把任何地方变舞池"],"你天生松弛，快乐是你的母语。海滩、山、桑巴，里约把生活过成了一场嘉年华。","你不需要理由就能开心——里约正好是一座不需要理由就狂欢的城市。","里约的海滩不分贫富，大家都挤在同一片沙子上晒太阳。","在里约，快乐是必修课。"],"havana":["哈瓦那","Havana","🇨🇺",["复古浪漫","老爷车爱好者","隐藏技能：用音乐解决一切"],"你迷恋旧时光的质感。彩色墙、老爷车、街头乐队，哈瓦那把时间停在了某个下午。","你不追赶潮流，更相信人情味——哈瓦那的慢和暖正合你意。","哈瓦那街头跑着大量上世纪的老爷车，成了城市名片。","在哈瓦那，时间是用来浪费的。"],"oaxaca":["瓦哈卡","Oaxaca","🇲🇽",["吃货本货","手工艺迷","隐藏技能：用一顿饭交到朋友"],"你把吃和手艺看得比什么都重。市场、辣椒、陶器，瓦哈卡把味道做成了文化。","你热爱烟火气，也尊重传统——瓦哈卡是一座用食物讲故事的城市。","瓦哈卡的市场能吃到十几种不同的辣椒酱，还有黑陶手作。","在瓦哈卡，好吃是一种信仰。"],"tulum":["图卢姆","Tulum","🇲🇽",["海边隐士","赤脚生活家","隐藏技能：把断网过成享受"],"你想要的是海和慢。白沙、遗迹、吊床，图卢姆把躺平升级成了生活方式。","你不需要太多物质，只需要阳光和海浪——图卢姆刚好够。","图卢姆有建在海边的古代遗址，一边是金字塔一边是加勒比海。","在图卢姆，赤脚才是正经鞋。"],"zanzibar":["桑给巴尔","Zanzibar","🇹🇿",["香料岛民","海岛慢活","隐藏技能：闻香识天气"],"你向往热带和慵懒。香料、白沙滩、木帆船，桑给巴尔把日子泡在海水里。","你受够了紧绷，需要彻底的松弛——桑给巴尔连风都是慢的。","桑给巴尔曾是香料贸易重镇，岛上至今种着丁香和肉桂。","在桑给巴尔，连时间都带着香味。"],"marrakech":["马拉喀什","Marrakech","🇲🇦",["色彩控","市集猎手","隐藏技能：在迷宫里不慌"],"你爱浓烈的颜色和喧闹的市集。红墙、香料、手鼓，马拉喀什把感官开到最大。","你不怕混乱，反而在混乱里兴奋——马拉喀什正合你胃口。","马拉喀什的老城像迷宫，很多游客第一次进去都会迷路。","在马拉喀什，迷路也是一场冒险。"],"istanbul":["伊斯坦布尔","Istanbul","🇹🇷",["东西交汇者","故事收集家","隐藏技能：在两岸之间来回"],"你身上有两种气质在拉扯。清真寺、渡轮、大巴扎，伊斯坦布尔把矛盾过成了日常。","你不喜欢单一答案，这座城市本身就是一道横跨两洲的选择题。","伊斯坦布尔的渡轮每天往返欧亚两岸，通勤像旅行。","在伊斯坦布尔，两个大陆只隔一趟船。"],"edinburgh":["爱丁堡","Edinburgh","🇬🇧",["阴郁浪漫派","旧书爱好者","隐藏技能：在雾里写诗"],"你偏爱厚重和一点点忧郁。城堡、石阶、旧书店，爱丁堡把历史穿在身上。","你不怕阴天，反而觉得那才有故事——爱丁堡从不假装晴朗。","爱丁堡每年艺术节期间，整座城变成巨大的舞台。","在爱丁堡，雾也是一种叙事。"],"dublin":["都柏林","Dublin","🇮🇪",["酒馆哲学家","讲故事的人","隐藏技能：三句话逗笑全场"],"你幽默、健谈、有点自嘲。酒馆、音乐、文学，都柏林把聊天变成了一门艺术。","你需要能听懂你玩笑的人——都柏林的酒馆永远有人接话。","都柏林的酒馆文化极盛，据说城里酒馆数量以百计。","在都柏林，最好的故事都在酒馆里。"],"krakow":["克拉科夫","Kraków","🇵🇱",["老城居民","性价比玩家","隐藏技能：用很少的钱过得很好"],"你懂得在朴素里找乐趣。广场、老城墙、便宜又好吃的馆子，克拉科夫待人不薄。","你不追求昂贵，只在意舒服——克拉科夫刚好懂这种务实。","克拉科夫的老城广场是欧洲最大的中世纪广场之一。","在克拉科夫，快乐不打折。"],"bologna":["博洛尼亚","Bologna","🇮🇹",["意面专家","拱廊漫步者","隐藏技能：把午饭吃成下午"],"你把吃和生活节奏看得很重。红砖、拱廊、肉酱面，博洛尼亚把惬意做成日常。","你不喜欢赶，也不将就吃——博洛尼亚两样都惯着你。","博洛尼亚有几十公里拱廊，下雨天逛街几乎不用打伞。","在博洛尼亚，午饭是一天的高潮。"],"lyon":["里昂","Lyon","🇫🇷",["美食朝圣者","老城爱好者","隐藏技能：一顿饭吃三小时"],"你认真对待每一餐。老城、河岸、小馆子，里昂把吃饭升格成仪式。","你相信好好吃饭就是好好生活——里昂是这句话的信徒。","里昂有大量传统小餐馆，本地人叫它们 bouchon。","在里昂，吃饭值得郑重其事。"],"milan":["米兰","Milan","🇮🇹",["时尚动物","审美在线","隐藏技能：走路自带BGM"],"你在意形象，也懂克制。时装、设计、歌剧，米兰把体面做成一种修养。","你相信外在也是表达——米兰从不觉得爱美是肤浅。","米兰的埃马努埃莱二世长廊是购物地标，穹顶美得像教堂。","在米兰，好看是一种礼貌。"],"santorini":["圣托里尼","Santorini","🇬🇷",["日落收藏家","蓝白控","隐藏技能：把照片拍成壁纸"],"你追求纯粹的美和慢。白墙、蓝顶、爱琴海，圣托里尼把浪漫浓缩成一幅画。","你需要被美治愈——圣托里尼每天都给你一场日落。","圣托里尼是火山岛，那片悬崖小镇就建在火山口边缘。","在圣托里尼，日落是每天的仪式。"],"atacama":["阿塔卡马","Atacama","🇨🇱",["星空痴迷者","荒原居民","隐藏技能：在干燥里自在"],"你向往极致的空旷。盐湖、间歇泉、银河，阿塔卡马把地球另一面摊开给你看。","你受得了荒凉，也耐得住寂寞——阿塔卡马奖励这样的人。","阿塔卡马是最干燥的沙漠之一，有些气象站从未记录到降雨。","在阿塔卡马，星星比人多。"],"patagonia":["巴塔哥尼亚","Patagonia","🇨🇱🇦🇷",["旷野居民","风的对手","隐藏技能：独自走很远"],"你需要辽阔和自由。冰川、草原、狂风，巴塔哥尼亚把人烟稀少变成一种奢侈。","你不怕远，也不怕空——巴塔哥尼亚只属于愿意走到底的人。","巴塔哥尼亚的风大到能把人吹得站不稳，树都被吹成歪的。","在巴塔哥尼亚，风是唯一的邻居。"],"ushuaia":["乌斯怀亚","Ushuaia","🇦🇷",["世界尽头居民","极地预备役","隐藏技能：寒风中淡定"],"你喜欢站在边缘的感觉。雪山、海峡、灯塔，乌斯怀亚把尽头变成了浪漫。","你不怕孤独，反而享受边界感——乌斯怀亚是世界尽头的代名词。","乌斯怀亚常被称为世界最南端的城市，是去南极的重要出发点。","在乌斯怀亚，尽头也是一种开始。"],"tbilisi":["第比利斯","Tbilisi","🇬🇪",["旧城漫游者","温泉爱好者","隐藏技能：在破败里发现美"],"你欣赏不完美的美。老阳台、硫磺浴、山城台阶，第比利斯有种粗粝的温柔。","你不追求精致无瑕，更爱有故事的地方——第比利斯到处都是故事。","第比利斯的名字来自温暖的水，城中至今有硫磺浴场。","在第比利斯，破旧也是一种浪漫。"],"halong":["下龙湾","Ha Long Bay","🇻🇳",["水上生活家","石灰岩迷","隐藏技能：在船上睡着"],"你向往被水包围的宁静。石峰、渔船、晨雾，下龙湾把山水画搬进了现实。","你需要慢和水汽——下龙湾的早晨值得早起。","下龙湾有近两千座石灰岩岛屿，很多岛内部藏着溶洞。","在下龙湾，醒来就在画里。"],"bali":["巴厘岛","Bali","🇮🇩",["躺平艺术家","日落收藏家","隐藏技能：把发呆做成正事"],"你把松弛感活成了方法论。梯田、海浪、庙宇香火，巴厘岛让「什么都不做」也变得理直气壮。","你不需要用忙碌证明价值——巴厘岛刚好奖励会停下来的人。","巴厘岛的庙宇比居民还热闹，岛上一年有大大小小上百个节庆。","在巴厘岛，躺平是一种高级的生产力。"]},"questions":[["早上闹钟响第三遍，你的真实状态是？",[["弹射起床，今天也要赢在起跑线",{"london":3,"tokyo":2,"seoul":2}],["再睡五分钟……五分钟后：再睡五分钟",{"reykjavik":3,"lisbon":2,"tbilisi":2}],["躺着刷手机，顺便规划人生（并不会执行）",{"marrakech":3,"havana":2,"bali":2}],["根本没睡，凌晨四点在看极光直播",{"tromso":3,"reykjavik":2,"ushuaia":2}]]],["周末的理想打开方式是？",[["咖啡馆坐一天，假装在写小说",{"paris":3,"vienna":2,"lisbon":2}],["爬山骑行，把自己累到没力气emo",{"queenstown":3,"banff":2,"interlaken":2}],["菜市场逛三圈，回家做一桌菜",{"bologna":3,"lyon":2,"oaxaca":2}],["在家躺平，窗帘都不拉开",{"reykjavik":3,"hobart":2,"faroe":2}]]],["你点外卖时最看重？",[["快！十分钟内送到最好",{"newyork":3,"dubai":2,"singapore":2}],["颜值，拍照好看最重要",{"paris":2,"seoul":3,"santorini":2}],["分量足，能吃到扶墙",{"buenosaires":3,"krakow":2,"oaxaca":2}],["食材新鲜，刚从海里捞上来那种",{"bergen":3,"halong":2,"zanzibar":2}]]],["朋友说你身上有种什么气质？",[["靠谱，什么事交给你都放心",{"zurich":3,"copenhagen":2,"singapore":2}],["神秘，感觉你有很多故事",{"istanbul":3,"marrakech":2,"prague":2}],["松弛，跟你在一起不焦虑",{"bali":3,"lisbon":2,"tulum":2}],["疯，但疯得很有魅力",{"berlin":3,"rio":2,"amsterdam":2}]]],["遇到下雨天你会？",[["撑伞出门，雨天散步很浪漫",{"london":3,"edinburgh":2,"kyoto":2}],["窝在家煮热汤，听雨声",{"reykjavik":2,"faroe":3,"hobart":2}],["冲出去踩水，淋湿也无所谓",{"rio":3,"bali":2,"zanzibar":2}],["烦躁，我的计划全泡汤了",{"dubai":3,"singapore":2,"seoul":2}]]],["你更愿意住在什么样的房子里？",[["市中心高层，窗外就是霓虹",{"newyork":3,"tokyo":2,"singapore":2}],["老城区小楼，楼梯吱呀作响",{"lisbon":3,"prague":2,"bologna":2}],["海边木屋，开门就是沙滩",{"tulum":3,"bali":2,"zanzibar":2}],["山里小屋，最近邻居在两公里外",{"tromso":3,"banff":2,"patagonia":2}]]],["你的社交电量大概是？",[["满格，人越多我越兴奋",{"rio":3,"madrid":2,"buenosaires":2}],["一半，看心情充电",{"berlin":2,"amsterdam":3,"melbourne":2}],["很低，聚会两小时就想回家",{"copenhagen":3,"helsinki":2,"hobart":2}],["负数，最好一辈子别见面",{"reykjavik":3,"faroe":2,"tromso":2}]]],["旅行时你最先冲去的地方是？",[["当地菜市场，烟火气最迷人",{"oaxaca":3,"bologna":2,"marrakech":2}],["美术馆博物馆，精神食粮",{"paris":3,"vienna":2,"amsterdam":2}],["山顶或海边，先看风景再说",{"queenstown":3,"interlaken":2,"patagonia":2}],["酒吧街，先认识几个当地人",{"berlin":3,"dublin":2,"seoul":2}]]],["你对温度的真实偏好是？",[["越冷越好，裹成粽子才有安全感",{"tromso":3,"helsinki":2,"ushuaia":2}],["四季分明，冬天必须下雪",{"vienna":3,"krakow":2,"banff":2}],["常年温暖，讨厌穿厚衣服",{"bali":3,"tulum":2,"zanzibar":2}],["别太热也别太冷，二十度刚好",{"lisbon":3,"santorini":2,"melbourne":2}]]],["工作中你最受不了的是？",[["效率低，开会三小时没结论",{"zurich":3,"singapore":2,"tokyo":2}],["没有创意空间，全是流程",{"berlin":3,"amsterdam":2,"paris":2}],["加班，我的人生不止工作",{"lisbon":3,"bali":2,"buenosaires":2}],["太闲，闲到我怀疑人生",{"newyork":3,"seoul":2,"dubai":2}]]],["如果有一天空闲，你会？",[["去书店待一下午",{"vienna":3,"prague":2,"edinburgh":2}],["骑车在城市里乱逛",{"copenhagen":3,"amsterdam":2,"melbourne":2}],["找个公园躺着晒太阳",{"madrid":3,"lisbon":2,"santorini":2}],["报名一个奇怪的体验课",{"tokyo":3,"seoul":2,"berlin":2}]]],["你更相信哪种生活哲学？",[["努力就会有回报",{"newyork":3,"singapore":2,"zurich":2}],["及时行乐，明天的事明天说",{"rio":3,"havana":2,"bali":2}],["慢慢来，比较快",{"kyoto":3,"lisbon":2,"bologna":2}],["世界是个草台班子，笑一笑算了",{"berlin":3,"dublin":2,"amsterdam":2}]]],["你房间最乱的地方是？",[["书桌，堆满没看完的书",{"edinburgh":3,"vienna":2,"prague":2}],["衣柜，永远少一件衣服",{"paris":3,"seoul":2,"milan":2}],["厨房，调料比锅还多",{"bologna":3,"oaxaca":2,"lyon":2}],["其实不乱，我有强迫症",{"zurich":3,"tokyo":2,"copenhagen":2}]]],["听到「度假」两个字，你脑子里是？",[["沙滩、椰子树、一杯冰饮",{"bali":3,"tulum":2,"zanzibar":2}],["雪山、缆车、热红酒",{"interlaken":3,"banff":2,"tromso":2}],["古城、石板路、迷路",{"prague":3,"marrakech":2,"istanbul":2}],["哪都不去，家里最舒服",{"hobart":3,"faroe":2,"helsinki":2}]]],["你怎么处理坏情绪？",[["找人聊，说出来就好了",{"madrid":3,"buenosaires":2,"dublin":2}],["一个人走走，走到腿酸",{"edinburgh":3,"kyoto":2,"bergen":2}],["吃顿好的，胃暖了心就暖",{"lyon":3,"bologna":2,"oaxaca":2}],["睡一觉，醒来又是新的一天",{"bali":3,"lisbon":2,"havana":2}]]],["你对「排队」这件事的态度是？",[["该排就排，秩序很重要",{"tokyo":3,"london":2,"zurich":2}],["看排什么，值得我就排",{"newyork":2,"seoul":3,"paris":2}],["能插就插，灵活一点嘛",{"marrakech":3,"istanbul":2,"havana":2}],["直接放弃，我不吃了还不行吗",{"berlin":3,"amsterdam":2,"melbourne":2}]]],["你最向往哪种「慢」？",[["午后阳光下的咖啡慢",{"lisbon":3,"madrid":2,"santorini":2}],["雨后青苔和木头的慢",{"kyoto":3,"bergen":2,"edinburgh":2}],["海浪一遍遍拍岸的慢",{"zanzibar":3,"tulum":2,"bali":2}],["雪落无声的慢",{"tromso":3,"faroe":2,"helsinki":2}]]],["朋友临时放你鸽子，你会？",[["没关系，正好我自己逛逛",{"copenhagen":3,"melbourne":2,"hobart":2}],["有点失落，但嘴上说没事",{"kyoto":3,"seoul":2,"vienna":2}],["直接开骂，然后一起去喝酒",{"buenosaires":3,"madrid":2,"dublin":2}],["太好了，本来就不想出门",{"reykjavik":3,"faroe":2,"helsinki":2}]]],["你更喜欢哪种建筑？",[["玻璃幕墙的摩天大楼",{"dubai":3,"newyork":2,"singapore":2}],["彩色外墙的老房子",{"marrakech":3,"lisbon":2,"havana":2}],["尖顶教堂和红瓦屋顶",{"prague":3,"vienna":2,"krakow":2}],["木头搭的极简小屋",{"tromso":3,"bergen":2,"faroe":2}]]],["你的钱包主要花在哪？",[["吃喝，人生苦短先吃为敬",{"oaxaca":3,"lyon":2,"bologna":2}],["旅行，攒钱就是为了出发",{"queenstown":3,"interlaken":2,"patagonia":2}],["买衣服和打扮自己",{"paris":3,"milan":2,"seoul":2}],["书、展览、演出",{"vienna":3,"berlin":2,"amsterdam":2}]]],["如果可以选择，你想几点上班？",[["早上七点，早干完早自由",{"tokyo":3,"zurich":2,"singapore":2}],["上午十点，睡饱才有生产力",{"berlin":3,"amsterdam":2,"melbourne":2}],["下午两点，我是夜行动物",{"madrid":3,"buenosaires":2,"lisbon":2}],["不上班，谢谢",{"bali":3,"tulum":2,"havana":2}]]],["你眼中的「理想夜晚」是？",[["热闹的街头，灯亮到深夜",{"newyork":3,"seoul":2,"dubai":2}],["安静的酒吧，一杯就够",{"edinburgh":3,"dublin":2,"prague":2}],["屋顶看星星，什么都不做",{"santorini":3,"atacama":2,"tulum":2}],["追极光，冷到发抖也值得",{"tromso":3,"reykjavik":2,"ushuaia":2}]]],["你希望邻居是什么样的？",[["热情，逢年过节互相送吃的",{"oaxaca":3,"istanbul":2,"buenosaires":2}],["安静，见面点头就好",{"helsinki":3,"copenhagen":2,"zurich":2}],["有趣，随时能一起搞事情",{"berlin":3,"rio":2,"amsterdam":2}],["最好没有邻居",{"patagonia":3,"faroe":2,"atacama":2}]]],["最后一题：你觉得生活的意义是？",[["不断往上走，看见更大的世界",{"newyork":3,"dubai":2,"singapore":2}],["体验尽可能多的新鲜事",{"tokyo":3,"berlin":2,"seoul":2}],["平静，健康，爱的人在身边",{"lisbon":3,"kyoto":2,"bologna":2}],["没什么意义，活着就挺好",{"bali":3,"havana":2,"hobart":2}]]]]};
+const CITY_KEYS=Object.keys(DATA.cities);
+const QUESTIONS=DATA.questions.map(q=>({q:q[0],o:q[1].map(x=>({t:x[0],s:x[1]}))}));
+const CITIES={};CITY_KEYS.forEach(k=>{const c=DATA.cities[k];CITIES[k]={n:c[0],en:c[1],f:c[2],tags:c[3],desc:c[4],reason:c[5],fun:c[6],sl:c[7]};});
+const TOTAL=QUESTIONS.length;
+let cur=0,answers=new Array(TOTAL).fill(null);
+let autoTimer=null;const AUTO_DELAY=300;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),1800);}
+function renderQ(){
+ try{
+  const q=QUESTIONS[cur];
+  $('q-cur').textContent=cur+1;$('q-total').textContent=TOTAL;
+  $('prog').style.width=(cur/TOTAL*100)+'%';
+  const card=$('q-card');
+  card.style.animation='none';void card.offsetWidth;card.style.animation='';
+  card.innerHTML='<div class="q-num">QUESTION '+String(cur+1).padStart(2,'0')+'</div><div class="q-title"></div><div class="opts"></div>';
+  card.querySelector('.q-title').textContent=q.q;
+  const box=card.querySelector('.opts');
+  q.o.forEach((op,i)=>{
+   const b=document.createElement('button');
+   b.className='opt'+(answers[cur]===i?' sel':'');b.dataset.k=i;
+   b.innerHTML='<span class="k">'+'ABCD'[i]+'</span><span></span>';
+   b.querySelectorAll('span')[1].textContent=op.t;
+   b.onclick=()=>{
+     if(answers[cur]===i&&cur<TOTAL-1){goNext();return;}
+     answers[cur]=i;
+     box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','auto'));
+     b.classList.add('sel');
+     $('btn-next').disabled=false;
+     scheduleAuto(b);
+   };
+   box.appendChild(b);
+  });
+  clearTimeout(autoTimer);autoTimer=null;
+  $('btn-prev').style.display=cur===0?'none':'inline-block';
+  const nb=$('btn-next');
+  if(cur===TOTAL-1){nb.textContent='查看结果 ✨';nb.classList.add('finish');}
+  else{nb.textContent='下一题 →';nb.classList.remove('finish');}
+  nb.disabled=answers[cur]===null;
+ }catch(e){$('q-card').innerHTML='<div class="err">出错了：'+e.message+'</div>';}
+}
+$('btn-start').onclick=()=>{cur=0;answers=new Array(TOTAL).fill(null);show('scr-quiz');renderQ();};
+function scheduleAuto(btn){
+  clearTimeout(autoTimer);autoTimer=null;
+  if(cur>=TOTAL-1)return;
+  btn.classList.add('auto');
+  autoTimer=setTimeout(()=>{autoTimer=null;goNext();},AUTO_DELAY);
+}
+function goNext(){
+  clearTimeout(autoTimer);autoTimer=null;
+  if(answers[cur]===null){toast('先选一个吧～');return;}
+  if(cur<TOTAL-1){cur++;renderQ();}else{finish();}
+}
+$('btn-prev').onclick=()=>{if(cur>0){cur--;renderQ();}};
+$('btn-next').onclick=()=>{goNext();};
+function compute(){
+ const score={};
+ answers.forEach((ai,qi)=>{const s=QUESTIONS[qi].o[ai].s||{};for(const k in s)score[k]=(score[k]||0)+s[k];});
+ let best=null,bestV=-1,tie=false;
+ for(const k in score){if(score[k]>bestV){bestV=score[k];best=k;tie=false;}else if(score[k]===bestV)tie=true;}
+ if(!best||!CITIES[best])throw new Error('没有匹配到城市');
+ return{key:best,city:CITIES[best],score:score,bestV:bestV,tie:tie};
+}
+function finish(){
+ const missing=answers.findIndex(a=>a===null);
+ if(missing>=0){cur=missing;renderQ();toast('第 '+(missing+1)+' 题还没选哦');return;}
+ try{renderResult(compute());show('scr-result');confetti();}
+ catch(e){$('result-body').innerHTML='<div class="err">生成结果时出错：'+e.message+'<br>请点下方按钮重试。</div><div class="res-actions"><button class="btn-retry" onclick="location.reload()">重新开始</button></div>';show('scr-result');}
+}
+function wrap(txt){const d=document.createElement('div');d.className='_t';d.textContent=txt;return d.outerHTML;}
+function renderResult(r){
+ const city=r.city;
+ let top=Object.keys(r.score).sort((a,b)=>r.score[b]-r.score[a]).slice(0,3);
+ top=top.filter(k=>k!==r.key).slice(0,2);
+ const near=top.map(k=>CITIES[k]?CITIES[k].n:'').filter(Boolean);
+ const match=Math.max(60,Math.min(99,Math.round(60+r.bestV/(TOTAL*3)*39+(r.tie?0:3))));
+ $('result-body').innerHTML=
+ '<div class="res-hero"><span class="flag">'+city.f+'</span><div class="sub">你的命定城市</div><h2>'+city.n+'</h2><div class="en">'+city.en+'</div>'+
+ '<div class="tags">'+city.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></div>'+
+ '<div class="match-card"><div class="match-head"><span class="lb">🏙️ 城市特质 × 你的适配度</span><span class="val">'+match+'<small>%</small></span></div>'+
+ '<div class="mbar"><div class="mbar-fill" id="mfill"></div></div>'+
+ (near.length?'<div style="font-size:12px;color:#9a93ad;margin-top:8px">差点就撞上：'+near.join(' / ')+'</div>':'')+'</div>'+
+ sec('🏷️ 你的标签与隐藏特质',city.desc,0)+sec('💡 匹配理由',city.reason,1)+sec('🔍 这里的新奇体验与冷知识',city.fun,2)+
+ '<div class="slogan-box"><div class="q">✦ 你的专属 SLOGAN ✦</div><div class="txt"></div></div>'+
+ '<div class="res-actions"><button class="btn-retry" id="btn-retry">🔄 重新测试</button></div>'+
+ '<div class="res-foot">截图发朋友圈 / 小红书 / 群里，看看你朋友会匹配到哪里～<br>结果仅供快乐参考 ✨</div>';
+ $('result-body').querySelector('.slogan-box .txt').textContent=city.sl;
+ setTimeout(()=>{const f=$('mfill');if(f)f.style.width=match+'%';},120);
+ $('btn-retry').onclick=()=>{cur=0;answers=new Array(TOTAL).fill(null);show('scr-home');};
+}
+function sec(h,p,i){return '<div class="sec" style="animation-delay:'+(0.1+i*0.08)+'s"><div class="sec-h"><span class="dot"></span>'+h+'</div><p></p></div>'.replace('<p></p>',wrap(p));}
+function confetti(){
+ const colors=['#ff8fb1','#a78bfa','#6ec3f4','#7ddba3','#fbbf24'];
+ for(let i=0;i<26;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=colors[i%colors.length];d.style.animationDuration=(1.6+Math.random()*1.4)+'s';d.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600);}
+}
+document.addEventListener('keydown',e=>{if(!$('scr-quiz').classList.contains('on'))return;if(e.key==='ArrowRight'&&answers[cur]!==null)$('btn-next').click();if(e.key==='ArrowLeft'&&cur>0)$('btn-prev').click();});
+</script>
+</body>
+</html>
